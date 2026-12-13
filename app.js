@@ -1,5 +1,5 @@
 const { SUPABASE_URL, SUPABASE_ANON_KEY, RESERVATION_FEE, CURRENCY = "USD" } = window.CONFIG;
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: false, storageKey: "public-site" } });
 const $ = (s) => document.querySelector(s);
 const esc = (t = "") => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 

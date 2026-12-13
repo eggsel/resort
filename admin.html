@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Admin | Last Resort</title><link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css"></head>
+<body>
+<form id="login" class="panel">
+  <h2>Admin sign in</h2>
+  <label>Email<input name="email" type="email" autocomplete="username" required></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="submit">Sign in</button><p id="login-msg" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <header><strong>Last Resort admin</strong><nav id="tabs"></nav><button id="out">Sign out</button></header>
+  <main><div class="bar"><h2 id="title"></h2><input id="search" type="search" placeholder="Search" aria-label="Search"><button id="add">Add</button></div>
+  <p id="note" role="status"></p><div id="view"></div></main>
+</div>
+<dialog id="editor"><form method="dialog"><div id="fields"></div><menu><button value="cancel" formnovalidate>Cancel</button><button value="save">Save</button></menu></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="admin.js"></script>
+</body></html>
