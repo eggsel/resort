@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Resort | Private island villas</title>
+<meta name="description" content="Secluded ocean villas on a private southern shore. Reserve your stay online.">
+<meta property="og:title" content="Last Resort">
+<meta property="og:description" content="Secluded ocean villas. Reserve your stay online.">
+<meta name="theme-color" content="#0b2e30">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top">Last Resort</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links">
+    <a href="#story">Our Story</a><a href="#villas">Villas</a><a href="#experiences">Experiences</a><a href="#faq">FAQ</a>
+    <a class="btn-outline" href="#reserve">Reserve</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-copy">
+    <p class="small">Southern shores, private island</p>
+    <h1>Where the world falls quietly away.</h1>
+    <p>A secluded collection of ocean villas, shaped by warm tides, unhurried days, and the rare luxury of space.</p>
+    <a class="link" href="#villas">Discover the island</a>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=900" alt="Villa pavilion overlooking the lagoon">
+  <div>
+    <p class="small clay">Our story</p>
+    <h2>A sanctuary written by the sea.</h2>
+    <p>Last Resort sits lightly on a sweep of untouched southern coast. Every villa is oriented toward water, breeze, and privacy&mdash;an intimate retreat where nature sets the pace.</p>
+    <p class="italic">Stay slowly. Leave restored.</p>
+  </div>
+</section>
+
+<section class="included" id="experiences">
+  <h2 class="center">Everything, thoughtfully included</h2>
+  <div class="cards" id="experience-list"></div>
+</section>
+
+<section class="villas" id="villas">
+  <div class="villas-head">
+    <div><p class="small clay">Private accommodation</p><h2>Your room at the water's edge</h2></div>
+    <a class="small" href="#reserve">Check your dates</a>
+  </div>
+  <div class="villa-grid" id="villa-list"></div>
+</section>
+
+<section class="reserve" id="reserve">
+  <form id="booking" class="panel" novalidate>
+    <h2 class="center">Reserve your stay</h2>
+    <p class="center muted">A quiet sanctuary on the warm southern shores. Secure your stay below.</p>
+
+    <fieldset><legend>Guest details</legend>
+      <div class="row r-name">
+        <label>First name<input name="first_name" autocomplete="given-name" maxlength="60" required placeholder="e.g. Samuel"></label>
+        <label>M.I.<input name="middle_initial" maxlength="2"></label>
+        <label>Last name<input name="last_name" autocomplete="family-name" maxlength="60" required placeholder="e.g. Henderson"></label>
+        <label>Extension<input name="extension" placeholder="e.g. Jr."></label>
+        <label>Age<input name="age" type="number" min="1" max="120"></label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Contact information</legend>
+      <div class="row r-two">
+        <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Mobile number<input name="phone_number" type="tel" autocomplete="tel" maxlength="25" required placeholder="+1 (555) 019-2024"></label>
+      </div>
+      <label>Home address<input name="home_address" autocomplete="street-address" maxlength="200" placeholder="Street, city, country"></label>
+    </fieldset>
+
+    <fieldset><legend>Booking details</legend>
+      <div class="row r-three">
+        <label>Type of room<select name="villa_id" id="villa-select" required><option value="">Loading…</option></select></label>
+        <label>Cottage option<select name="cottage_option">
+          <option value="">Select cottage amenity</option><option>Private deck</option><option>Plunge pool</option><option>Garden view</option><option>Beachfront</option></select></label>
+        <label>Number of guests<input name="guest_count" type="number" min="1" value="2" required></label>
+      </div>
+      <div class="row r-two">
+        <label>Check-in<input name="check_in_date" type="date" required></label>
+        <label>Check-out<input name="check_out_date" type="date" required></label>
+      </div>
+      <p id="nights" class="muted" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset><legend>Payment &amp; schedule</legend>
+      <div class="row r-two">
+        <label>Reservation fee<input id="fee" readonly></label>
+        <label>Payment method<select name="payment_method" required>
+          <option>Credit / debit card</option><option>GCash</option><option>Bank transfer</option><option>Pay on arrival</option></select></label>
+      </div>
+    </fieldset>
+
+    <label class="check"><input type="checkbox" name="consent" required><span>I agree that Last Resort may use these details to manage my booking, as described in the <a href="privacy.html" target="_blank">privacy notice</a>.</span></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="submit" type="submit">Confirm reservation</button>
+    <p id="msg" role="status" class="center"></p>
+  </form>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Before you book</h2>
+  <details><summary>Is my reservation confirmed right away?</summary><p>Not yet. It is saved as pending until our team verifies your payment and contacts you.</p></details>
+  <details><summary>How do I pay the reservation fee?</summary><p>Choose a method on the form. No money is taken on this website; we send payment instructions afterwards.</p></details>
+  <details><summary>How long can I stay?</summary><p>Bookings can be up to 30 nights.</p></details>
+  <details><summary>How do I change or cancel?</summary><p>Email us with your reference number.</p></details>
+</section>
+
+<footer>
+  <p><a href="mailto:calvezedsel@gmail.com">calvezedsel@gmail.com</a></p>
+  <p>© <span id="year"></span> Last Resort. All rights reserved. <a href="privacy.html">Privacy notice</a></p>
+</footer>
+<noscript><p class="center">Please enable JavaScript to see villas and reserve.</p></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
